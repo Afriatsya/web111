@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profil Kelurahan Lompoe</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+   <!-- =========================
+     NAVBAR RESPONSIVE
+========================== -->
+
+<nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="h-20 flex items-center justify-between">
+
+            <!-- LOGO -->
+
+            <a href="../index.html" class="flex items-center gap-3">
+
+                <div class="w-11 h-11 rounded-xl bg-blue-700 text-white flex items-center justify-center font-bold">
+                    KL
+                </div>
+
+                <div>
+                    <h1 class="font-bold text-slate-900">
+                        Kelurahan Lompoe
+                    </h1>
+
+                    <p class="text-xs text-slate-500">
+                        Kecamatan Bacukiki
+                    </p>
+                </div>
+
+            </a>
+
+
+            <!-- =========================
+                 MENU DESKTOP
+            ========================== -->
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+
+                <a
+                    href="../index.html"
+                    class="hover:text-blue-700 transition"
+                >
+                    Beranda
+                </a>
+
+                <a
+                    href="profil.html"
+                    class="text-blue-700"
+                >
+                    Profil
+                </a>
+
+                <a
+                    href="informasi.html"
+                    class="hover:text-blue-700 transition"
+                >
+                    Informasi
+                </a>
+
+                <a
+                    href="struktur.html"
+                    class="hover:text-blue-700 transition"
+                >
+                    Struktur
+                </a>
+
+                <a
+                    href="kontak.html"
+                    class="hover:text-blue-700 transition"
+                >
+                    Kontak
+                </a>
+
+            </div>
+
+
+            <!-- =========================
+                 TOMBOL HAMBURGER
+            ========================== -->
+
+            <button
+                id="menuButton"
+                type="button"
+                class="md:hidden w-11 h-11 rounded-xl flex items-center justify-center text-slate-700 hover:bg-slate-100 transition"
+                aria-label="Buka menu"
+                aria-expanded="false"
+            >
+
+                <!-- HAMBURGER -->
+
+                <svg
+                    id="menuIcon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-6 h-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M4 6h16M4 12h16M4 18h16"
+                    />
+                </svg>
+
+
+                <!-- CLOSE -->
+
+                <svg
+                    id="closeIcon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="hidden w-6 h-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M6 18L18 6M6 6l12 12"
+                    />
+                </svg>
+
+            </button>
+
+        </div>
+
+
+        <!-- =========================
+             MENU MOBILE
+        ========================== -->
+
+        <div
+            id="mobileMenu"
+            class="hidden md:hidden border-t border-slate-100"
+        >
+
+            <div class="py-4 space-y-1">
+
+                <!-- BERANDA -->
+
+                <a
+                    href="../index.html"
+                    class="block px-4 py-3 rounded-xl hover:bg-slate-50 hover:text-blue-700 transition"
+                >
+                    Beranda
+                </a>
+
+
+                <!-- PROFIL -->
+
+                <a
+                    href="profil.html"
+                    class="block px-4 py-3 rounded-xl bg-blue-50 text-blue-700 font-semibold"
+                >
+                    Profil
+                </a>
+
+
+                <!-- INFORMASI -->
+
+                <a
+                    href="informasi.html"
+                    class="block px-4 py-3 rounded-xl hover:bg-slate-50 hover:text-blue-700 transition"
+                >
+                    Informasi
+                </a>
+
+
+                <!-- STRUKTUR -->
+
+                <a
+                    href="struktur.html"
+                    class="block px-4 py-3 rounded-xl hover:bg-slate-50 hover:text-blue-700 transition"
+                >
+                    Struktur
+                </a>
+
+
+                <!-- KONTAK -->
+
+                <a
+                    href="kontak.html"
+                    class="block px-4 py-3 rounded-xl hover:bg-slate-50 hover:text-blue-700 transition"
+                >
+                    Kontak
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     JAVASCRIPT MENU MOBILE
+========================== -->
+
+<script>
+
+    const menuButton = document.getElementById("menuButton");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    const menuIcon = document.getElementById("menuIcon");
+    const closeIcon = document.getElementById("closeIcon");
+
+
+    menuButton.addEventListener("click", function () {
+
+        const isOpen = !mobileMenu.classList.contains("hidden");
+
+
+        if (isOpen) {
+
+            // Tutup menu
+
+            mobileMenu.classList.add("hidden");
+
+            menuIcon.classList.remove("hidden");
+            closeIcon.classList.add("hidden");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        } else {
+
+            // Buka menu
+
+            mobileMenu.classList.remove("hidden");
+
+            menuIcon.classList.add("hidden");
+            closeIcon.classList.remove("hidden");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                "true"
+            );
+
+        }
+
+    });
+
+</script>
+
+
+
+    <!-- =========================
+         HEADER HALAMAN
+    ========================== -->
+
+    <section class="bg-blue-900 text-white">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="py-20">
+
+                <p class="text-blue-300 font-semibold text-sm uppercase tracking-wider">
+                    Profil Kelurahan
+                </p>
+
+                <h2 class="mt-3 text-4xl md:text-5xl font-extrabold">
+                    Kelurahan Lompoe
+                </h2>
+
+                <p class="mt-5 text-blue-100 max-w-2xl leading-relaxed">
+                    Mengenal lebih dekat profil, sejarah, wilayah,
+                    visi, dan misi Kelurahan Lompoe.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         PROFIL SINGKAT
+    ========================== -->
+
+    <section class="py-20">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+
+                <!-- FOTO -->
+
+                <div>
+
+                    <div class="aspect-[4/3] bg-slate-200 rounded-3xl overflow-hidden">
+
+                        <!--
+                        NANTI GANTI DENGAN FOTO KANTOR
+
+                        <img
+                            src="../images/kantor.jpg"
+                            alt="Kantor Kelurahan Lompoe"
+                            class="w-full h-full object-cover"
+                        >
+                        -->
+
+                        <div class="w-full h-full flex items-center justify-center">
+
+                            <div class="text-center text-slate-400">
+
+                                <div class="text-5xl mb-4">
+                                    🏢
+                                </div>
+
+                                <p class="font-medium">
+                                    Foto Kantor Kelurahan Lompoe
+                                </p>
+
+                                <p class="text-sm mt-1">
+                                    Tambahkan foto di sini
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TEKS -->
+
+                <div>
+
+                    <p class="text-blue-700 font-semibold text-sm uppercase tracking-wider">
+                        Tentang Kelurahan
+                    </p>
+
+                    <h2 class="mt-3 text-3xl font-bold text-slate-900">
+                        Profil Singkat
+                    </h2>
+
+                    <div class="mt-6 space-y-4 text-slate-600 leading-relaxed">
+
+                        <p>
+                            Kelurahan Lompoe merupakan salah satu kelurahan
+                            yang berada di Kecamatan Bacukiki, Kota Parepare,
+                            Provinsi Sulawesi Selatan.
+                        </p>
+
+                        <p>
+                            Halaman ini berisi informasi umum mengenai
+                            Kelurahan Lompoe yang dapat digunakan oleh
+                            masyarakat sebagai sumber informasi.
+                        </p>
+
+                        <p>
+                            Informasi mengenai sejarah dan gambaran umum
+                            kelurahan dapat disesuaikan berdasarkan data
+                            resmi yang diperoleh dari pihak Kelurahan Lompoe.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     IDENTITAS KELURAHAN
+========================== -->
+
+<section class="py-20 bg-white">
+
+    <div class="max-w-5xl mx-auto px-6">
+
+        <!-- Judul -->
+
+        <div class="text-center max-w-2xl mx-auto">
+
+            <p class="text-blue-700 font-semibold text-sm uppercase tracking-wider">
+                Identitas Wilayah
+            </p>
+
+            <h2 class="mt-3 text-3xl font-bold text-slate-900">
+                Identitas Kelurahan
+            </h2>
+
+            <p class="mt-4 text-slate-600">
+                Informasi identitas administratif Kelurahan Lompoe.
+            </p>
+
+        </div>
+
+
+        <!-- TABEL IDENTITAS -->
+
+        <div class="mt-10 bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-left">
+
+                    <tbody class="divide-y divide-slate-200">
+
+                        <!-- KODE KELURAHAN -->
+
+                        <tr class="hover:bg-white transition">
+
+                            <td class="px-6 py-5 font-semibold text-slate-900 w-1/3">
+                                Kode Kelurahan
+                            </td>
+
+                            <td class="px-3 py-5 text-slate-500 w-10 text-center">
+                                :
+                            </td>
+
+                            <td class="px-6 py-5 font-medium text-blue-700">
+                                7372011004
+                            </td>
+
+                        </tr>
+
+
+                        <!-- KODE KECAMATAN -->
+
+                        <tr class="hover:bg-white transition">
+
+                            <td class="px-6 py-5 font-semibold text-slate-900">
+                                Kode Kecamatan
+                            </td>
+
+                            <td class="px-3 py-5 text-slate-500 text-center">
+                                :
+                            </td>
+
+                            <td class="px-6 py-5 font-medium text-blue-700">
+                                737201
+                            </td>
+
+                        </tr>
+
+
+                        <!-- KODE KOTA -->
+
+                        <tr class="hover:bg-white transition">
+
+                            <td class="px-6 py-5 font-semibold text-slate-900">
+                                Kode Kota
+                            </td>
+
+                            <td class="px-3 py-5 text-slate-500 text-center">
+                                :
+                            </td>
+
+                            <td class="px-6 py-5 font-medium text-blue-700">
+                                7372
+                            </td>
+
+                        </tr>
+
+
+                        <!-- KODE PROVINSI -->
+
+                        <tr class="hover:bg-white transition">
+
+                            <td class="px-6 py-5 font-semibold text-slate-900">
+                                Kode Provinsi
+                            </td>
+
+                            <td class="px-3 py-5 text-slate-500 text-center">
+                                :
+                            </td>
+
+                            <td class="px-6 py-5 font-medium text-blue-700">
+                                73
+                            </td>
+
+                        </tr>
+
+
+                        <!-- KODE POS -->
+
+                        <tr class="hover:bg-white transition">
+
+                            <td class="px-6 py-5 font-semibold text-slate-900">
+                                Kode Pos
+                            </td>
+
+                            <td class="px-3 py-5 text-slate-500 text-center">
+                                :
+                            </td>
+
+                            <td class="px-6 py-5 font-medium text-blue-700">
+                                91125
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- =========================
+     KANTOR KELURAHAN
+========================== -->
+
+<section class="py-20 bg-white">
+
+    <div class="max-w-5xl mx-auto px-6">
+
+        <!-- Judul -->
+
+        <div class="text-center max-w-2xl mx-auto">
+
+            <p class="text-blue-700 font-semibold text-sm uppercase tracking-wider">
+                Lokasi Pemerintahan
+            </p>
+
+            <h2 class="mt-3 text-3xl font-bold text-slate-900">
+                Kantor Kelurahan
+            </h2>
+
+            <p class="mt-4 text-slate-600">
+                Informasi lokasi Kantor Kelurahan Lompoe.
+            </p>
+
+        </div>
+
+
+        <!-- INFORMASI ALAMAT -->
+
+        <div class="mt-10 bg-slate-50 border border-slate-200 rounded-3xl p-8 md:p-10">
+
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+
+                <!-- ICON -->
+
+                <div class="w-20 h-20 shrink-0 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-4xl">
+                    📍
+                </div>
+
+
+                <!-- ALAMAT -->
+
+                <div>
+
+                    <p class="text-sm font-semibold text-blue-700 uppercase tracking-wider">
+                        Alamat Kantor
+                    </p>
+
+                    <h3 class="mt-2 text-2xl font-bold text-slate-900">
+                        Kantor Kelurahan Lompoe
+                    </h3>
+
+                    <p class="mt-4 text-slate-600 leading-relaxed">
+                        Lompoe, Bacukiki, Parepare, Sulawesi Selatan,
+                        Kecamatan Bacukiki, Kota Pare Pare -
+                        Provinsi Sulawesi Selatan.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+    <!-- =========================
+         SEJARAH
+    ========================== -->
+
+    <section class="py-20">
+
+        <div class="max-w-4xl mx-auto px-6">
+
+            <div class="text-center">
+
+                <p class="text-blue-700 font-semibold text-sm uppercase tracking-wider">
+                    Sejarah
+                </p>
+
+                <h2 class="mt-3 text-3xl font-bold text-slate-900">
+                    Sejarah Kelurahan Lompoe
+                </h2>
+
+            </div>
+
+
+            <div class="mt-10 bg-white border border-slate-200 rounded-2xl p-8 md:p-10">
+
+                <p class="text-slate-600 leading-relaxed">
+                    Bagian ini dapat diisi dengan sejarah terbentuknya
+                    Kelurahan Lompoe, asal-usul nama Lompoe, perkembangan
+                    wilayah, serta informasi sejarah lainnya.
+                </p>
+
+                <p class="mt-5 text-slate-600 leading-relaxed">
+                    Untuk menjaga keakuratan informasi, isi bagian ini
+                    berdasarkan keterangan resmi dari pihak kelurahan
+                    atau sumber yang dapat dipertanggungjawabkan.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         VISI MISI
+    ========================== -->
+
+    <section class="py-20 bg-blue-900 text-white">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="text-center">
+
+                <p class="text-blue-300 font-semibold text-sm uppercase tracking-wider">
+                    Arah Pemerintahan
+                </p>
+
+                <h2 class="mt-3 text-3xl md:text-4xl font-bold">
+                    Visi & Misi
+                </h2>
+
+            </div>
+
+
+            <div class="mt-12 grid lg:grid-cols-2 gap-8">
+
+
+                <!-- VISI -->
+
+                <div class="bg-white/10 border border-white/10 rounded-2xl p-8">
+
+                    <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-xl">
+                        🎯
+                    </div>
+
+                    <h3 class="mt-6 text-2xl font-bold">
+                        Visi
+                    </h3>
+
+                    <p class="mt-4 text-blue-100 leading-relaxed">
+                        Masukkan visi resmi Kelurahan Lompoe
+                        pada bagian ini.
+                    </p>
+
+                </div>
+
+
+                <!-- MISI -->
+
+                <div class="bg-white/10 border border-white/10 rounded-2xl p-8">
+
+                    <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-xl">
+                        📋
+                    </div>
+
+                    <h3 class="mt-6 text-2xl font-bold">
+                        Misi
+                    </h3>
+
+                    <ol class="mt-4 space-y-3 text-blue-100">
+
+                        <li>
+                            01. Masukkan misi pertama.
+                        </li>
+
+                        <li>
+                            02. Masukkan misi kedua.
+                        </li>
+
+                        <li>
+                            03. Masukkan misi ketiga.
+                        </li>
+
+                    </ol>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="bg-slate-950 text-white">
+
+        <div class="max-w-7xl mx-auto px-6 py-10">
+
+            <div class="text-center">
+
+                <p class="font-semibold">
+                    Kelurahan Lompoe
+                </p>
+
+                <p class="mt-2 text-sm text-slate-400">
+                    Kecamatan Bacukiki, Kota Parepare
+                </p>
+
+                <p class="mt-5 text-xs text-slate-500">
+                    © 2026 Kelurahan Lompoe. All rights reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+</body>
+</html>

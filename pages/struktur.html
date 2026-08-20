@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Struktur Organisasi | Kelurahan Lompoe</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Area struktur */
+
+        .structure-wrapper {
+            overflow-x: auto;
+            padding-bottom: 20px;
+        }
+
+        .structure {
+            width: 1200px;
+            min-height: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* SVG garis */
+
+        .structure-lines {
+            position: absolute;
+            inset: 0;
+            width: 1200px;
+            height: 900px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .structure-lines line,
+        .structure-lines path {
+            stroke: #64748b;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Semua kotak berada di atas garis */
+
+        .box {
+            position: absolute;
+            z-index: 2;
+        }
+    </style>
+
+</head>
+
+
+<body class="bg-slate-50 text-slate-800">
+
+
+<!-- ========================================
+     NAVBAR
+======================================== -->
+
+<nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+        <div class="h-20 flex items-center justify-between">
+
+
+            <!-- LOGO -->
+
+            <a
+                href="../index.html"
+                class="flex items-center gap-3 min-w-0"
+            >
+
+                <div
+                    class="flex-shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-700 text-white flex items-center justify-center font-bold"
+                >
+                    KL
+                </div>
+
+                <div class="min-w-0">
+
+                    <h1 class="font-bold text-slate-900 text-sm sm:text-base">
+                        Kelurahan Lompoe
+                    </h1>
+
+                    <p class="text-xs text-slate-500">
+                        Kecamatan Bacukiki
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- MENU DESKTOP -->
+
+            <div class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium">
+
+                <a
+                    href="../index.html"
+                    class="hover:text-blue-700 transition"
+                >
+                    Beranda
+                </a>
+
+                <a
+                    href="profil.html"
+                    class="hover:text-blue-700 transition"
+                >
+                    Profil
+                </a>
+
+                <a
+                    href="informasi.html"
+                    class="hover:text-blue-700 transition"
+                >
+                    Informasi
+                </a>
+
+                <a
+                    href="struktur.html"
+                    class="text-blue-700 font-semibold"
+                >
+                    Struktur
+                </a>
+
+                <a
+                    href="kontak.html"
+                    class="hover:text-blue-700 transition"
+                >
+                    Kontak
+                </a>
+
+            </div>
+
+
+            <!-- HAMBURGER -->
+
+            <button
+                id="menuButton"
+                type="button"
+                class="md:hidden flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-slate-700 hover:bg-slate-100 transition"
+                aria-label="Buka menu"
+                aria-expanded="false"
+            >
+
+                <!-- ICON MENU -->
+
+                <svg
+                    id="menuIcon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-6 h-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M4 6h16M4 12h16M4 18h16"
+                    />
+                </svg>
+
+
+                <!-- ICON CLOSE -->
+
+                <svg
+                    id="closeIcon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="hidden w-6 h-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M6 18L18 6M6 6l12 12"
+                    />
+                </svg>
+
+            </button>
+
+        </div>
+
+
+        <!-- MENU MOBILE -->
+
+        <div
+            id="mobileMenu"
+            class="hidden md:hidden border-t border-slate-100"
+        >
+
+            <div class="py-4 space-y-1">
+
+                <a
+                    href="../index.html"
+                    class="block px-4 py-3 rounded-xl hover:bg-slate-50 hover:text-blue-700 transition"
+                >
+                    Beranda
+                </a>
+
+                <a
+                    href="profil.html"
+                    class="block px-4 py-3 rounded-xl hover:bg-slate-50 hover:text-blue-700 transition"
+                >
+                    Profil
+                </a>
+
+                <a
+                    href="informasi.html"
+                    class="block px-4 py-3 rounded-xl hover:bg-slate-50 hover:text-blue-700 transition"
+                >
+                    Informasi
+                </a>
+
+                <a
+                    href="struktur.html"
+                    class="block px-4 py-3 rounded-xl bg-blue-50 text-blue-700 font-semibold"
+                >
+                    Struktur
+                </a>
+
+                <a
+                    href="kontak.html"
+                    class="block px-4 py-3 rounded-xl hover:bg-slate-50 hover:text-blue-700 transition"
+                >
+                    Kontak
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ========================================
+     HEADER
+======================================== -->
+
+<section class="bg-blue-900 text-white">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+
+        <p class="text-blue-300 font-semibold text-sm uppercase tracking-wider">
+            Pemerintahan Kelurahan
+        </p>
+
+        <h2 class="mt-3 text-3xl sm:text-4xl md:text-5xl font-extrabold">
+            Struktur Organisasi
+        </h2>
+
+        <p class="mt-5 text-blue-100 max-w-2xl leading-relaxed">
+            Struktur organisasi pemerintahan Kelurahan Lompoe,
+            Kecamatan Bacukiki, Kota Parepare.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================
+     STRUKTUR
+======================================== -->
+
+<section class="py-16 sm:py-20">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+
+        <!-- JUDUL -->
+
+        <div class="text-center">
+
+            <p class="text-blue-700 font-semibold text-sm uppercase tracking-wider">
+                Pemerintahan Kelurahan Lompoe
+            </p>
+
+            <h2 class="mt-3 text-2xl sm:text-3xl font-bold text-slate-900">
+                Struktur Organisasi
+            </h2>
+
+            <p class="mt-3 text-sm text-slate-500">
+                Kelurahan Lompoe, Kecamatan Bacukiki
+            </p>
+
+        </div>
+
+
+        <!-- AREA STRUKTUR -->
+
+        <div class="structure-wrapper mt-12">
+
+            <div class="structure">
+
+
+                <!-- =====================================
+                     SVG GARIS PENGHUBUNG
+                ====================================== -->
+
+                <svg
+                    class="structure-lines"
+                    viewBox="0 0 1200 900"
+                >
+
+                    <!-- LURAH KE GARIS UTAMA -->
+
+                    <line
+                        x1="600"
+                        y1="120"
+                        x2="600"
+                        y2="165"
+                    />
+
+
+                    <!-- CABANG BABINSA - BHABINKAMTIBMAS - SEKRETARIS -->
+
+                    <line
+                        x1="160"
+                        y1="165"
+                        x2="1040"
+                        y2="165"
+                    />
+
+
+                    <!-- KE BABINSA -->
+
+                    <line
+                        x1="160"
+                        y1="165"
+                        x2="160"
+                        y2="190"
+                    />
+
+
+                    <!-- KE BHABINKAMTIBMAS -->
+
+                    <line
+                        x1="420"
+                        y1="165"
+                        x2="420"
+                        y2="190"
+                    />
+
+
+                    <!-- KE SEKRETARIS -->
+
+                    <line
+                        x1="920"
+                        y1="165"
+                        x2="920"
+                        y2="190"
+                    />
+
+
+                    <!-- SEKRETARIS KE STAFF -->
+
+                    <line
+                        x1="920"
+                        y1="300"
+                        x2="920"
+                        y2="350"
+                    />
+
+
+                    <!-- LURAH KE BAGIAN KASI -->
+
+                    <line
+                        x1="600"
+                        y1="165"
+                        x2="600"
+                        y2="470"
+                    />
+
+
+                    <!-- GARIS UTAMA TIGA KASI -->
+
+                    <line
+                        x1="160"
+                        y1="470"
+                        x2="1040"
+                        y2="470"
+                    />
+
+
+                    <!-- KE KASI 1 -->
+
+                    <line
+                        x1="160"
+                        y1="470"
+                        x2="160"
+                        y2="510"
+                    />
+
+
+                    <!-- KE KASI 2 -->
+
+                    <line
+                        x1="600"
+                        y1="470"
+                        x2="600"
+                        y2="510"
+                    />
+
+
+                    <!-- KE KASI 3 -->
+
+                    <line
+                        x1="1040"
+                        y1="470"
+                        x2="1040"
+                        y2="510"
+                    />
+
+
+                    <!-- KASI 1 KE STAFF -->
+
+                    <line
+                        x1="160"
+                        y1="630"
+                        x2="160"
+                        y2="670"
+                    />
+
+
+                    <!-- KASI 2 KE STAFF -->
+
+                    <line
+                        x1="600"
+                        y1="630"
+                        x2="600"
+                        y2="670"
+                    />
+
+
+                    <!-- KASI 3 KE STAFF -->
+
+                    <line
+                        x1="1040"
+                        y1="630"
+                        x2="1040"
+                        y2="670"
+                    />
+
+                </svg>
+
+
+                <!-- =====================================
+                     LURAH
+                ====================================== -->
+
+                <div
+                    class="box"
+                    style="
+                        top: 0px;
+                        left: 435px;
+                        width: 330px;
+                    "
+                >
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-blue-200 shadow-md text-center"
+                    >
+
+                        <div
+                            class="bg-blue-700 text-white py-3 font-bold text-sm"
+                        >
+                            LURAH
+                        </div>
+
+                        <div class="py-5 px-4">
+
+                            <p class="font-bold text-sm">
+                                ASMIANTI. M, SE
+                            </p>
+
+                            <p class="mt-2 text-xs text-slate-500">
+                                NIP. 19840927 201001 2 022
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     BABINSA
+                ====================================== -->
+
+                <div
+                    class="box"
+                    style="
+                        top: 190px;
+                        left: 50px;
+                        width: 220px;
+                    "
+                >
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-slate-300 shadow-sm text-center"
+                    >
+
+                        <div
+                            class="bg-slate-800 text-white py-3 font-bold text-sm"
+                        >
+                            BABINSA
+                        </div>
+
+                        <div class="py-5 px-4">
+
+                            <p class="font-bold text-xs">
+                                KOPTU MARIYANTO
+                            </p>
+
+                            <p class="mt-2 text-[10px] text-slate-500">
+                                NRP. 3103039198033
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     BHABINKAMTIBMAS
+                ====================================== -->
+
+                <div
+                    class="box"
+                    style="
+                        top: 190px;
+                        left: 310px;
+                        width: 220px;
+                    "
+                >
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-slate-300 shadow-sm text-center"
+                    >
+
+                        <div
+                            class="bg-slate-800 text-white py-3 font-bold text-sm"
+                        >
+                            BHABINKAMTIBMAS
+                        </div>
+
+                        <div class="py-5 px-4">
+
+                            <p class="font-bold text-xs">
+                                BRIPKA HARMANSYAH
+                            </p>
+
+                            <p class="mt-2 text-[10px] text-slate-500">
+                                NRP. 87040660
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     SEKRETARIS LURAH
+                ====================================== -->
+
+                <div
+                    class="box"
+                    style="
+                        top: 190px;
+                        left: 810px;
+                        width: 280px;
+                    "
+                >
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-blue-200 shadow-md text-center"
+                    >
+
+                        <div
+                            class="bg-blue-700 text-white py-3 font-bold text-sm"
+                        >
+                            SEKRETARIS LURAH
+                        </div>
+
+                        <div class="py-5 px-4">
+
+                            <p class="font-bold text-xs">
+                                FAHRIRMAN, S.SOS
+                            </p>
+
+                            <p class="mt-2 text-[10px] text-slate-500">
+                                NIP. 19690424 199031 003
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     STAFF SEKRETARIS
+                ====================================== -->
+
+                <div
+                    class="box"
+                    style="
+                        top: 350px;
+                        left: 810px;
+                        width: 280px;
+                    "
+                >
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-slate-300 shadow-sm text-center"
+                    >
+
+                        <div
+                            class="bg-slate-800 text-white py-3 font-bold text-sm"
+                        >
+                            STAFF
+                        </div>
+
+                        <div class="py-5 px-4">
+
+                            <p class="font-bold text-xs">
+                                NANNIS
+                            </p>
+
+                            <p class="mt-2 text-[10px] text-slate-500">
+                                NIP. 19820416 202521 2 026
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     KASI KETENTRAMAN
+                ====================================== -->
+
+                <div
+                    class="box"
+                    style="
+                        top: 510px;
+                        left: 20px;
+                        width: 280px;
+                    "
+                >
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-blue-200 shadow-md text-center"
+                    >
+
+                        <div
+                            class="bg-blue-700 text-white py-3 px-3 font-bold text-[10px] leading-relaxed"
+                        >
+                            KEPALA SEKSI KETENTRAMAN &
+                            KETERTIBAN
+                        </div>
+
+                        <div class="py-5 px-4">
+
+                            <p class="font-bold text-xs">
+                                SYAHRIR, SE
+                            </p>
+
+                            <p class="mt-2 text-[10px] text-slate-500">
+                                NIP. 19790619 200502 1 004
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     KASI KESEJAHTERAAN
+                ====================================== -->
+
+                <div
+                    class="box"
+                    style="
+                        top: 510px;
+                        left: 460px;
+                        width: 280px;
+                    "
+                >
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-blue-200 shadow-md text-center"
+                    >
+
+                        <div
+                            class="bg-blue-700 text-white py-3 px-3 font-bold text-[10px] leading-relaxed"
+                        >
+                            KEPALA SEKSI KESEJAHTERAAN
+                            MASYARAKAT
+                        </div>
+
+                        <div class="py-5 px-4">
+
+                            <p class="font-bold text-xs">
+                                SITTI AMARIAH, SE
+                            </p>
+
+                            <p class="mt-2 text-[10px] text-slate-500">
+                                NIP. 19730104 200604 2 008
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     KASI PELAYANAN
+                ====================================== -->
+
+                <div
+                    class="box"
+                    style="
+                        top: 510px;
+                        left: 900px;
+                        width: 280px;
+                    "
+                >
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-blue-200 shadow-md text-center"
+                    >
+
+                        <div
+                            class="bg-blue-700 text-white py-3 px-3 font-bold text-[10px] leading-relaxed"
+                        >
+                            KEPALA SEKSI PELAYANAN UMUM &
+                            PEMBERDAYAAN MASYARAKAT
+                        </div>
+
+                        <div class="py-5 px-4">
+
+                            <p class="font-bold text-xs">
+                                SALMA, S.AP
+                            </p>
+
+                            <p class="mt-2 text-[10px] text-slate-500">
+                                NIP. 19850414 201411 2 001
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     STAFF KASI 1
+                ====================================== -->
+
+                <div
+                    class="box"
+                    style="
+                        top: 670px;
+                        left: 50px;
+                        width: 220px;
+                    "
+                >
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-slate-300 shadow-sm text-center"
+                    >
+
+                        <div
+                            class="bg-slate-800 text-white py-3 font-bold text-sm"
+                        >
+                            STAFF
+                        </div>
+
+                        <div class="py-5 px-4">
+
+                            <p class="font-bold text-xs">
+                                ANDI HADI WIJAYA
+                            </p>
+
+                            <p class="mt-2 text-[10px] text-slate-500">
+                                NIP. 2000714 202521 1 014
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     STAFF KASI 2
+                ====================================== -->
+
+                <div
+                    class="box"
+                    style="
+                        top: 670px;
+                        left: 490px;
+                        width: 220px;
+                    "
+                >
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-slate-300 shadow-sm text-center"
+                    >
+
+                        <div
+                            class="bg-slate-800 text-white py-3 font-bold text-sm"
+                        >
+                            STAFF
+                        </div>
+
+                        <div class="py-4 px-4">
+
+                            <p class="font-bold text-xs">
+                                HAMSAH
+                            </p>
+
+                            <p class="mt-1 text-[10px] text-slate-500">
+                                NIP. 19710202 198911 1 001
+                            </p>
+
+                            <hr class="my-3">
+
+                            <p class="font-bold text-xs">
+                                HASNIAH
+                            </p>
+
+                            <p class="mt-1 text-[10px] text-slate-500">
+                                NIP. 19690303 202321 2 006
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     STAFF KASI 3
+                ====================================== -->
+
+                <div
+                    class="box"
+                    style="
+                        top: 670px;
+                        left: 930px;
+                        width: 220px;
+                    "
+                >
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden border border-slate-300 shadow-sm text-center"
+                    >
+
+                        <div
+                            class="bg-slate-800 text-white py-3 font-bold text-sm"
+                        >
+                            STAFF
+                        </div>
+
+                        <div class="py-4 px-4">
+
+                            <p class="font-bold text-xs">
+                                RUSNIWATI
+                            </p>
+
+                            <p class="mt-1 text-[10px] text-slate-500">
+                                NIP. 19870206 20251 2 034
+                            </p>
+
+                            <hr class="my-3">
+
+                            <p class="font-bold text-xs">
+                                ST. RAHMAH, SE
+                            </p>
+
+                            <p class="mt-1 text-[10px] text-slate-500">
+                                NIP. 19771223 202521 2 011
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- INFO MOBILE -->
+
+        <div
+            class="mt-3 md:hidden bg-blue-50 border border-blue-100 rounded-xl p-4 text-center"
+        >
+
+            <p class="text-sm text-blue-700">
+                ← Geser ke samping untuk melihat struktur organisasi →
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================
+     FOOTER
+======================================== -->
+
+<footer class="bg-slate-950 text-white">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+
+        <div class="text-center">
+
+            <p class="font-semibold">
+                Kelurahan Lompoe
+            </p>
+
+            <p class="mt-2 text-sm text-slate-400">
+                Kecamatan Bacukiki, Kota Parepare
+            </p>
+
+            <p class="mt-5 text-xs text-slate-500">
+                © 2026 Kelurahan Lompoe.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ========================================
+     JAVASCRIPT MENU MOBILE
+======================================== -->
+
+<script>
+
+    const menuButton =
+        document.getElementById("menuButton");
+
+    const mobileMenu =
+        document.getElementById("mobileMenu");
+
+    const menuIcon =
+        document.getElementById("menuIcon");
+
+    const closeIcon =
+        document.getElementById("closeIcon");
+
+
+    menuButton.addEventListener("click", function () {
+
+        const isOpen =
+            !mobileMenu.classList.contains("hidden");
+
+
+        if (isOpen) {
+
+            mobileMenu.classList.add("hidden");
+
+            menuIcon.classList.remove("hidden");
+
+            closeIcon.classList.add("hidden");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        } else {
+
+            mobileMenu.classList.remove("hidden");
+
+            menuIcon.classList.add("hidden");
+
+            closeIcon.classList.remove("hidden");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                "true"
+            );
+
+        }
+
+    });
+
+</script>
+
+
+</body>
+</html>
